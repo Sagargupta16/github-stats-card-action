@@ -9,9 +9,7 @@ Composite GitHub Action that renders a self-hosted, animated GitHub stats card (
 ## Run and check
 
 ```
-uvx ruff@0.17.1 check .
-uv run --no-project --with pytest==9.1.1 pytest -v
-python scripts/render_examples.py --check    # exit 1 if a committed example is stale
+uv run scripts/check.py    # ruff and pytest; a test fails when a committed example is stale
 ```
 
 Render a real card with `GITHUB_TOKEN=$(gh auth token) INPUT_USERNAME=Sagargupta16 INPUT_OUTPUT=<path>.svg python github_stats_card.py`, the token set inline and never echoed. Without `INPUT_OUTPUT` it writes `assets/github-stats.svg`.
@@ -23,8 +21,8 @@ To check a render: `python ../svg-forge/skills/animated-svg/scripts/validate_svg
 ## Not visible in the code
 
 - A release is: tag `vX.Y.Z` on the merge commit, move `v1` to the same commit, publish the GitHub release, then copy `github_stats_card.py` into `Sagargupta16/Sagargupta16/scripts/vendor/` and record the revision in its README. The profile imports that copy (no `uses:`), so a release reaches it only when copied.
-- The ruff and pytest versions are pinned inline in `ci.yml` because Renovate does not read `run:` text; bump them by hand. There is no `ruff.toml` on purpose.
-- CI's `action` job is the only one that loads `action.yml`; lint and test stay green with a broken input or output mapping.
+- CI runs `scripts/check.py` on Python 3.12, 3.13 and 3.14. The ruff and pytest versions are pinned in its header, which Renovate does not read; bump them by hand. There is no `ruff.toml` on purpose.
+- CI's `action` job is the only one that loads `action.yml`; the check stays green with a broken input or output mapping.
 - The README's inputs and outputs tables must match `action.yml`.
 
 ## Gotchas
