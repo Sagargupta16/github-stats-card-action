@@ -1,0 +1,38 @@
+# /// script
+# requires-python = ">=3.12"
+# dependencies = ["pytest==9.1.1", "ruff==0.17.1"]
+#
+# [tool.uv]
+# no-build = true # wheels only: no package code runs at install
+# ///
+"""Run every code check of CI in one command: ruff, then pytest.
+
+    uv run scripts/check.py
+
+The two pins above are bumped by hand: Renovate reads a script header only when its
+config names the file, and a ruff release that grows the default ruleset can turn an
+unchanged tree red.
+"""
+
+from __future__ import annotations
+
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+STEPS = {"ruff": ["ruff", "check", "."], "pytest": ["pytest", "-v"]}
+
+
+def main() -> int:
+    failed = [
+        name
+        for name, command in STEPS.items()
+        if subprocess.run([sys.executable, "-m", *command], cwd=ROOT, check=False).returncode
+    ]
+    print(f"check: FAILED: {', '.join(failed)}" if failed else "check: all passed")
+    return bool(failed)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

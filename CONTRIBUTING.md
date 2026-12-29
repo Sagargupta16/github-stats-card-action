@@ -4,21 +4,19 @@ This repo is a composite GitHub Action that renders a self-hosted, animated GitH
 
 ## Setup
 
-The script is Python standard library only and `action.yml` has no install step, so there is nothing to install. Lint and tests run with `uv`/`uvx` locally; CI uses pip with pinned versions.
+The script is Python standard library only and `action.yml` has no install step, so there is nothing to install. Lint and tests run with [uv](https://docs.astral.sh/uv/), which installs the pinned ruff and pytest by itself.
 
 ## Before you open a PR
 
-CI (`.github/workflows/ci.yml`) runs three jobs on every push to `main` and every pull request:
+CI (`.github/workflows/ci.yml`) runs two jobs on every push to `main` and every pull request:
 
-- `lint`: `pip install --only-binary :all: ruff==0.17.1`, then `ruff check .` on Python 3.13
-- `test`: `pip install --only-binary :all: pytest==9.1.1`, then `pytest -v` on Python 3.12, 3.13 and 3.14
+- `check`: `scripts/check.py`, which runs `ruff check .` and `pytest -v`, on Python 3.12, 3.13 and 3.14
 - `action`: runs `action.yml` from the checkout with the workflow token, then asserts the SVG exists and parses and that all three outputs are numbers
 
-Run the first two locally:
+Run the first one locally:
 
 ```bash
-uvx ruff@0.17.1 check .
-uv run --no-project --with pytest==9.1.1 pytest -v
+uv run scripts/check.py
 ```
 
 To render a card by hand, pass a token inline and never echo it:
@@ -49,7 +47,7 @@ A test fails when a committed example differs from what the code renders. If the
 - Text and data colors meet WCAG contrast on the card background: 4.5:1 for small text, 3:1 for calendar cells and language swatches. Pass any new user- or API-supplied color through `ensure_contrast`, and keep the contrast tests green.
 - `fetch` checks `ALLOWED_HOSTS` (`https://api.github.com/` only) before `urlopen`. Keep the check and the `# nosec B310` on that line, and never print the token.
 - There is no `ruff.toml` on purpose: the tree passes ruff's full default ruleset. The script has no shebang on purpose too, since a shebang without mode 100755 in git fails ruff `EXE001`.
-- `ruff` and `pytest` pins in `ci.yml` are bumped by hand. Renovate does not read versions inside `run:` blocks.
+- The `ruff` and `pytest` pins sit in the header of `scripts/check.py` and are bumped by hand. Renovate does not read them.
 - Commit messages follow Conventional Commits (`feat:`, `fix:`, `docs:`, `test:`, `ci:`, `chore:`).
 - `CHANGELOG.md` follows Keep a Changelog and Semantic Versioning. Add your entry under a concrete next version, for example `## [1.0.1] - YYYY-MM-DD`, with a matching link reference at the bottom.
 
