@@ -4,6 +4,14 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.1] - 2027-01-01
+
+The card renders exactly as in 1.4.0.
+
+### Security
+
+- The action's `actions/setup-python` step, and `actions/checkout` in CI, are pinned to full commit SHAs, so a moved tag cannot change what runs in your job.
+
 ## [1.4.0] - 2026-11-14
 
 A flat style and a 320 px phone card, both opt-in. With no new inputs set, every
@@ -103,9 +111,10 @@ Initial release. The card design comes from the stats card on
 - Self-contained SVG (no scripts, external fonts or images), with every user-supplied string HTML-escaped.
 - CI: ruff, pytest on Python 3.12, 3.13 and 3.14, and a job that runs `action.yml` against live data.
 
+[1.4.1]: https://github.com/Sagargupta16/github-stats-card-action/compare/v1.4.0...main
 [1.4.0]: https://github.com/Sagargupta16/github-stats-card-action/releases/tag/v1.4.0
 [1.3.0]: https://github.com/Sagargupta16/github-stats-card-action/releases/tag/v1.3.0
-[1.2.0]: https://github.com/Sagargupta16/github-stats-card-action/releases/tag/v1.2.0
-[1.1.1]: https://github.com/Sagargupta16/github-stats-card-action/releases/tag/v1.1.1
+[1.2.0]: https://github.com/Sagargupta16/github-stats-card-action/compare/0e1994d...7fbdf57
+[1.1.1]: https://github.com/Sagargupta16/github-stats-card-action/compare/v1.1.0...0e1994d
 [1.1.0]: https://github.com/Sagargupta16/github-stats-card-action/releases/tag/v1.1.0
 [1.0.0]: https://github.com/Sagargupta16/github-stats-card-action/releases/tag/v1.0.0
