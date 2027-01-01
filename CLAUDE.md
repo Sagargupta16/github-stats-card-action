@@ -4,8 +4,6 @@
 
 Composite GitHub Action that renders a self-hosted, animated GitHub stats card (one SVG) into the caller's repo, so a profile README never depends on a hosted widget. Published as `Sagargupta16/github-stats-card-action@v1`, Marketplace name "Self-hosted GitHub Stats Card" (the `github-stats-card` slug was taken).
 
-`main` is at 1.4.0, but `v1` and the latest release are 1.3.0 (checked 2026-12-29), so `@v1` does not have `style` or `layout: phone` yet.
-
 ## Run and check
 
 ```
